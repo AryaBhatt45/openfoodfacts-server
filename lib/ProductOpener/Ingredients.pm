@@ -7143,6 +7143,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 			if (defined $translations_to{vitamins}{$vitamin}{$ingredients_lc}) {
 				push @vitaminssuffixes, $translations_to{vitamins}{$vitamin}{$ingredients_lc};
 			}
+			push @vitaminssuffixes, get_taxonomy_tag_synonyms($ingredients_lc, 'vitamins', $vitamin);
 		}
 	}
 
@@ -7189,7 +7190,7 @@ sub preparse_ingredients_text ($ingredients_lc, $text) {
 	# vitamines (B1, acide folique (B9)) <-- we need to match (B9) which is not followed by a \b boundary, hence the ((\s?((\)|\]))|\b)) in the regexp below
 
 	$text
-		=~ s/($vitaminsprefixregexp)(:|\(|\[| )+((($vitaminssuffixregexp)( |\/| \/ | - |,|, |$and)+)+($vitaminssuffixregexp))((\s?((\)|\]))|\b))/normalize_vitamins_enumeration($ingredients_lc,$3)/ieg;
+		=~ s/($vitaminsprefixregexp)(:|\(|\[| )+((($vitaminssuffixregexp)( |\/| \/ | - |,|, |$and)+)+($vitaminssuffixregexp))((\s?((\)|\]))|\b(?!-)))/normalize_vitamins_enumeration($ingredients_lc,$3)/ieg;
 
 	# Allergens and traces
 	# Traces de lait, d'oeufs et de soja.

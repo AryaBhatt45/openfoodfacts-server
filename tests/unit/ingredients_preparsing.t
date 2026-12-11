@@ -1240,6 +1240,11 @@ my @tests = (
 		ingredients_text =>
 			'émulsifiant e471, émulsifiant lécithine de soja, acidifiant acide citrique, acidifiant e330, emulsifiant lecithine de tournesol, émulsifiant lécithine',
 	},
+	{
+		id => '235',
+		lc => 'fi',
+		ingredients_text => 'Vitamiinit A, B12-vitamiini'
+	},
 );
 
 foreach my $test_ref (@tests) {
